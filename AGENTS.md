@@ -1,16 +1,77 @@
 # Repository Guidelines
 
+## Work Tracking in Jira
+
+Track all planned and in-progress work in the [`TRACKIT` Jira project](https://trackitpod.atlassian.net/jira/software/projects/TRACKIT/boards/2) on `trackitpod.atlassian.net`. Jira is the only work tracker for this repository. Do not keep a `STATE.md`, `PLAN.md`, or other checklist file. This overrides any personal `STATE.md` or `PLAN.md` rules.
+
+### Requirement
+
+- Agents need the Atlassian MCP connector (`https://mcp.atlassian.com/v2/mcp`), signed in with access to the `TRACKIT` project. In Claude Code, it comes from the Atlassian plugin. In Codex, `.codex/config.toml` registers it; sign in once with `codex mcp login atlassian`.
+- If the connector is not connected, ask the user to connect it. Do not track work in local files instead.
+- The connector can read and edit tickets, but it cannot change project or board settings, such as work types, statuses, columns, or features. Ask the user to make those changes in Jira's project settings, then read the settings back to confirm them.
+
+### Board
+
+The board has these columns, in order. The project has no separate backlog list. Priority sets the order of work in To Do.
+
+| Column | Meaning |
+| ------ | ------- |
+| To Do | Accepted work that has not started. Its description is complete enough to start. |
+| In Progress | Someone is working on it now. It has an assignee. |
+| Blocked/Waiting | Work cannot continue. A comment says what it waits for. |
+| Done | The result is recorded: merged code, a committed spec, or an experiment record. |
+
+### Issue types
+
+- **Epic:** one pilot or one large outcome, for example "Pilot 1: Pan tracking". Link the pilot spec or subsystem spec in its description.
+- **Task:** one deliverable that one person can finish in about a week or less, such as a subsystem spec, a firmware change, a tool, or a test day. Put each task under an epic.
+- **Bug:** a defect in existing behaviour. Include how to reproduce it and the expected and actual results.
+- **Subtask:** a part of a task that someone tracks on its own, for example a hardware check that waits on parts. Do not copy implementation plan steps into subtasks. The plan holds its steps.
+- The project does not use the **Story** type. Most current work is specs, firmware, tools, and tests, and a second type for the same kind of work leads to inconsistent labels. When product-facing work starts, such as the app or the setup flow, suggest adding Story with this rule: a Story is something a surfer can see or do.
+
+### Descriptions
+
+Write each description so a developer can start without asking questions. Use these sections:
+
+- **Goal:** what the ticket delivers and why, in one to three sentences.
+- **Context:** the background a reader needs. Keep it short.
+- **Links:** the spec, plan, experiment record, pull request, or related tickets.
+- **Acceptance criteria:** checkable conditions that mean the ticket is done. For pilot work, refer to the pilot spec's criteria by number.
+
+Put extra context, decisions made during the work, and status notes in comments on the ticket, not in repository files.
+
+### Priority
+
+| Priority | Use it when |
+| -------- | ----------- |
+| Highest | It blocks the current pilot now. |
+| High | The current pilot needs it. |
+| Medium | Default. Useful, but the current pilot does not depend on it. |
+| Low | Nice to have, or work for a later pilot. |
+| Lowest | An idea with no planned pilot. |
+
+### Assignee
+
+- Assign a ticket when someone starts it. Every ticket in **In Progress** has an assignee.
+- An agent that works on a ticket assigns it to the user it works for, and adds a comment that names the agent.
+
+### Rules for agents
+
+- **Always confirm with the user before creating tickets.** First show each proposed ticket: type, summary, parent epic, priority, assignee, and description. Create only what the user approves.
+- Ask before deleting tickets, or before changing the priority, assignee, or scope of a ticket the user did not ask you to change.
+- On a ticket you work on, you can move its status and add comments without asking. Move it to **In Progress** when you start, and to **Blocked/Waiting** with a comment when you cannot continue. Move it to **Done** with a comment that links the result.
+- At the start of a session, check the board for tickets that are **In Progress** or **To Do** before starting new work.
+- Put the ticket key in branch names, for example `feat/TRACKIT-12-pan-motion`, and add a `Refs: TRACKIT-12` line to the commit message body.
+
 ## Documentation and Workflow
 
-- `STATE.md` is this repository's shared, committed checklist. Keep it even when its sections are empty, and track claimed and upcoming work there rather than in a `PLAN.md`. This overrides any personal `STATE.md` or `PLAN.md` rules.
-- Start with [STATE.md](STATE.md) for the current checklist. Move a claimed item to **In progress** with your name. Link its spec, plan, or evidence when available. Keep the context section brief and retire completed items once the result is recorded.
 - [The product spec](docs/product.md) describes the surfer's experience. Each pilot spec in `docs/pilots/`, starting with [Pilot 1](docs/pilots/01-pan-tracking.md), defines one demo, its scope, and its acceptance criteria.
 - When the user proposes work that delivers a new demonstrable capability beyond the current pilot's scope, or when the next step needs its own demo and acceptance criteria, suggest a new pilot. Name its file `NN-<name>.md` with the next two-digit number. Name it after the capability or technology it proves, not the end goal it serves. For example, `01-pan-tracking` proves pan tracking; it is not called `first-surf-clips`, because real surf footage also needs tilt and zoom.
 - Product and pilot specs state requirements: what must work and how it is checked. Do not put design choices in them. Keep technical design and rationale in [subsystem specs](docs/specs/README.md).
-- Document every experiment and test in an [experiment record](docs/experiments/README.md) with reliable results: the setup, measurements, and links to clips or logs. Record facts only. Do not put opinions, recommendations, or design decisions in experiment records; those belong in subsystem specs or `STATE.md`.
+- Document every experiment and test in an [experiment record](docs/experiments/README.md) with reliable results: the setup, measurements, and links to clips or logs. Record facts only. Do not put opinions, recommendations, or design decisions in experiment records; those belong in subsystem specs or Jira tickets.
 - When the user asks to design, brainstorm, or implement a feature that is not yet well specified, use `$brainstorming` to develop the spec together. Load `$interview-me` for its question phase, then return to brainstorming after the interview summary is confirmed. Save accepted technical designs in `docs/specs/<subsystem>.md`.
 - Use `$feature-dev` instead only for complex code tasks, such as a change that spans several modules or needs a study of the existing code before design. Do not use it for documentation, specs, or small code changes.
-- Use `$writing-plans` to create an implementation plan under `docs/superpowers/plans/` for an approved piece of work. Use `$executing-plans` to implement the plan in the current session. Keep the plan's detailed steps in the plan and link it from the corresponding checklist item in `STATE.md`.
+- Use `$writing-plans` to create an implementation plan under `docs/superpowers/plans/` for an approved piece of work. Use `$executing-plans` to implement the plan in the current session. Keep the plan's detailed steps in the plan and link it from the corresponding Jira ticket.
 - [Repository-local skills](.agents/skills/README.md) are shared through Git. When a skill refers to `superpowers:<name>`, use the corresponding `$<name>` skill in Codex. Adapt references to agent tools and models to the Codex session.
 
 ## Communication

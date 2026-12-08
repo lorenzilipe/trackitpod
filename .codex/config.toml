@@ -8,3 +8,7 @@ url = "https://mcp.context7.com/mcp"
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"
 bearer_token_env_var = "GITHUB_PERSONAL_ACCESS_TOKEN"
+
+# Jira work tracking for the TRACKIT project. Sign in once with `codex mcp login atlassian`.
+[mcp_servers.atlassian]
+url = "https://mcp.atlassian.com/v2/mcp"
