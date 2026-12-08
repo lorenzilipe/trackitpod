@@ -6,7 +6,8 @@
 - Start with [STATE.md](STATE.md) for the current checklist. Move a claimed item to **In progress** with your name. Link its spec, plan, or evidence when available. Keep the context section brief and retire completed items once the result is recorded.
 - [The product spec](docs/product.md) describes the surfer's experience. [The pilot spec](docs/pilots/01-phone-tracking.md) defines the demo, scope, and acceptance criteria.
 - Keep technical design and rationale in [subsystem specs](docs/specs/README.md). Put measurements, results, and links to clips or logs in [experiment records](docs/experiments/README.md).
-- Use `$brainstorming` to develop specs together. Load `$interview-me` for its question phase, then return to brainstorming after the interview summary is confirmed. Save accepted technical designs in `docs/specs/<subsystem>.md`.
+- When the user asks to design, brainstorm, or implement a feature that is not yet well specified, use `$brainstorming` to develop the spec together. Load `$interview-me` for its question phase, then return to brainstorming after the interview summary is confirmed. Save accepted technical designs in `docs/specs/<subsystem>.md`.
+- Use `$feature-dev` instead only for complex code tasks, such as a change that spans several modules or needs a study of the existing code before design. Do not use it for documentation, specs, or small code changes.
 - Use `$writing-plans` to create an implementation plan under `docs/superpowers/plans/` for an approved piece of work. Use `$executing-plans` to implement the plan in the current session. Keep the plan's detailed steps in the plan and link it from the corresponding checklist item in `STATE.md`.
 - [Repository-local skills](.agents/skills/README.md) are shared through Git. When a skill refers to `superpowers:<name>`, use the corresponding `$<name>` skill in Codex. Adapt references to agent tools and models to the Codex session.
 
@@ -67,4 +68,4 @@ The current tree has no automated test suite or coverage target. Build both targ
 
 Use four spaces, same-line opening braces, and the `trackit` namespace for shared code. Follow the existing `PascalCase` type names, `lowerCamelCase` functions, and `k`-prefixed constants. Keep units explicit in names such as `bearingDeg` and `timestampMs`.
 
-Keep commit subjects short and descriptive, as in the existing history. In pull requests, describe the affected firmware targets and validation. Document wiring, serial settings, or packet format changes when relevant.
+Write commit subjects in Conventional Commits style: `type(scope): summary`, for example `feat(base): smooth pan movements` or `docs(specs): add radio link spec`. Use types such as `feat`, `fix`, `docs`, `refactor`, `test`, and `chore`. Use a scope that names the affected area, such as `base`, `tag`, `common`, `docs`, or `agents`. Keep the summary short and in the imperative mood. In pull requests, describe the affected firmware targets and validation. Document wiring, serial settings, or packet format changes when relevant.
