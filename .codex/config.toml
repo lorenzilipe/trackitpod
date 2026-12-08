@@ -1,0 +1,10 @@
+# Project MCP servers for Codex. Codex loads this file only after the project is trusted.
+
+# Up-to-date library and API documentation.
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+# GitHub issues, pull requests, and repository access. Set GITHUB_PERSONAL_ACCESS_TOKEN in your shell first.
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PERSONAL_ACCESS_TOKEN"
